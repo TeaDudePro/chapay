@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата TON & CHA Coin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="payment-card">
+            <h3>💰 Оплата</h3>
+            
+            <!-- Блок для TON -->
+            <div class="amount-block ton-bg">
+                <div class="amount">1 TON</div>
+                <div class="amount-label">Сумма к оплате</div>
+            </div>
+            
+            <div class="button-group">
+                <a href="#" onclick="openTonPayment(); return false;" class="btn btn-tonkeeper">
+                    🔐 Tonkeeper
+                </a>
+
+                <a href="#" onclick="openQRCode('ton'); return false;" class="btn btn-qr-ton">
+                    📷 QR-код TON
+                </a>
+            </div>
+
+            <div class="divider">
+                <div class="divider-text">Оплата токенами CHA</div>
+            </div>
+
+            <!-- Блок для CHA Coin -->
+            <div class="amount-block cha-bg">
+                <div class="amount">100 CHA</div>
+                <div class="amount-label">Сумма в CHA Coin</div>
+                <div class="amount-subtext">≈ 1 TON</div>
+            </div>
+            
+            <div class="button-group">
+                <a href="#" onclick="openChaCoinPayment(); return false;" class="btn btn-chakeeper">
+                    🪙 Tonkeeper CHA
+                </a>
+
+                <a href="#" onclick="openQRCode('cha'); return false;" class="btn btn-qr-cha">
+                    📷 QR-код CHA
+                </a>
+            </div>
+            
+            <p class="footer-text">
+                Выберите способ оплаты через Tonkeeper или QR-код
+            </p>
+        </div>
+    </div>
+
+    <!-- Модальное окно для QR-кода -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <h3 id="qrTitle">QR-код для оплаты</h3>
+            <div id="qrCode" class="qr-container"></div>
+            <div id="qrAddress" class="address-display"></div>
+            <button onclick="closeQRCode()" class="close-btn">
+                Закрыть
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
